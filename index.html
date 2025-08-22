@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiriki Koding 4: Creating Functions</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pyodide for running Python -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .section-title {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        .code-editor {
+            background-color: #1f2937;
+            color: #d1d5db;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 250px;
+            font-family: 'monospace';
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid #374151;
+        }
+        .console-area {
+            background-color: #000000;
+            color: #16a34a; /* Green text for output */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 150px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: 'monospace';
+            font-size: 0.9rem;
+            border: 1px solid #374151;
+        }
+        .btn {
+            background-color: #4f46e5;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+        }
+        .btn:disabled {
+            background-color: #a5b4fc;
+            cursor: not-allowed;
+        }
+        .instructions ul {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+        }
+        .instructions li {
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="container space-y-10">
+        <!-- Header Section -->
+        <div class="text-center">
+            <h1 class="text-4xl font-bold text-gray-800">Kiriki Koding 4</h1>
+            <p class="text-lg text-gray-600 mt-2">Creating Functions</p>
+        </div>
+
+        <!-- Introduction Section -->
+        <div class="space-y-4">
+            <h2 class="text-2xl section-title">Introduction: Building Reusable Code with Functions</h2>
+            <p class="text-gray-700">
+                So far, our code runs from top to bottom. But what if we want to perform the same action—like rolling dice—multiple times in our program? Copying and pasting code is inefficient and can lead to errors.
+                A better way is to use a <strong>function</strong>. A function is a named, reusable block of code that performs a specific task. You can "call" the function by its name whenever you need it. This keeps your code organized, readable, and easy to maintain. We define a function using the `def` keyword.
+            </p>
+        </div>
+
+        <!-- Coding Challenge Section -->
+        <div class="space-y-4">
+            <h2 class="text-2xl section-title">Your Coding Challenge</h2>
+            <div class="instructions text-gray-700 space-y-4">
+                <p>Follow the steps below to create and use your own functions. Click "Run My Code" to test your work!</p>
+                
+                <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-2">Part A: Define a Simple Function</h3>
+                    <ul class="space-y-2">
+                        <li><strong>Your Task:</strong> Define a function called `roll_two_dice`.</li>
+                        <li>Inside the function, write the code to simulate rolling two 6-sided dice and print their sum.</li>
+                        <li>After defining the function, "call" it to run the code inside.</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <h3 class="text-lg font-semibold text-green-800 mb-2">Part B: Using Parameters</h3>
+                     <p>Functions can accept inputs called <strong>parameters</strong> to make them more flexible.</p>
+                    <ul class="space-y-2">
+                        <li><strong>Your Task:</strong> Create a new function called `get_roll_sum` that takes one parameter: `num_sides`.</li>
+                        <li>Inside this new function, simulate rolling two dice where the number of sides is determined by the `num_sides` parameter.</li>
+                        <li>Print the result inside the function. Call your function with different values, like `get_roll_sum(6)` and `get_roll_sum(20)`.</li>
+                    </ul>
+                </div>
+
+                 <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800 mb-2">Part C: Returning a Value</h3>
+                    <p>Instead of just printing, functions can send a value back to the main program using the <strong>`return`</strong> keyword. This is incredibly useful!</p>
+                    <ul class="space-y-2">
+                        <li><strong>Your Task:</strong> Modify your `get_roll_sum` function. Instead of printing the sum, make it `return` the sum.</li>
+                        <li>Call the function and store its returned value in a new variable, like `my_total = get_roll_sum(6)`.</li>
+                        <li>Print the `my_total` variable to see the result. Now you can use the result of the roll in other parts of your code!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Editor -->
+        <div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Python Code Editor</h3>
+            <textarea id="codeEditor" class="w-full h-64 resize-y text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 code-editor" spellcheck="false">
+# Kiriki Koding 4: Starter Code
+import random
+
+# --- PART A ---
+# 1. Define a function called roll_two_dice():
+#    def roll_two_dice():
+#        # Indent the code inside the function
+#        die1 = random.randint(1, 6)
+#        die2 = random.randint(1, 6)
+#        total = die1 + die2
+#        print(f"The sum of the two dice is: {total}")
+
+# 2. Call the function to run it.
+#    roll_two_dice()
+
+
+print("---") # Separator
+
+# --- PART B & C ---
+# 3. Define a function get_roll_sum that takes num_sides as a parameter.
+#    def get_roll_sum(num_sides):
+#        # ... your code here ...
+#        # For Part C, use 'return' instead of 'print'
+#        return total
+
+# 4. Call the function, store its return value, and print the result.
+#    my_d6_roll = get_roll_sum(6)
+#    print(f"My d6 roll total is: {my_d6_roll}")
+#
+#    my_d20_roll = get_roll_sum(20)
+#    print(f"My d20 roll total is: {my_d20_roll}")
+
+</textarea>
+            <div class="text-center mt-6">
+                <button id="runCodeButton" class="btn">Run My Code</button>
+            </div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="space-y-4">
+            <h2 class="text-xl font-semibold section-title">Console Output</h2>
+            <div id="outputConsole" class="console-area">
+                Click "Run My Code" to see the output here.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const codeEditor = document.getElementById('codeEditor');
+        const outputConsole = document.getElementById('outputConsole');
+        const runCodeButton = document.getElementById('runCodeButton');
+
+        let pyodide;
+        let isPyodideReady = false;
+
+        // Function to initialize Pyodide
+        async function initializePyodide() {
+            outputConsole.textContent = 'Loading Python interpreter... Please wait.';
+            runCodeButton.disabled = true;
+            try {
+                pyodide = await loadPyodide();
+                isPyodideReady = true;
+                outputConsole.textContent = 'Python interpreter is ready. Click "Run My Code" to begin!';
+                console.log('Pyodide loaded successfully.');
+            } catch (error) {
+                console.error("Pyodide loading failed:", error);
+                outputConsole.textContent = 'Failed to load the Python interpreter. Please refresh the page to try again.';
+            } finally {
+                runCodeButton.disabled = false;
+            }
+        }
+
+        // Function to run Python code
+        async function runPythonCode(code) {
+            if (!isPyodideReady) {
+                outputConsole.textContent = 'Interpreter is not ready. Please wait.';
+                return;
+            }
+            outputConsole.textContent = 'Running code...';
+            try {
+                // Set up a custom stdout to capture print statements
+                await pyodide.runPythonAsync(`
+                    import sys
+                    import io
+                    sys.stdout = io.StringIO()
+                `);
+                // Run the user's code
+                await pyodide.runPythonAsync(code);
+                // Get the captured output
+                let output = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputConsole.textContent = output.trim() || 'Your code ran successfully, but produced no output.';
+            } catch (error) {
+                // Display any errors that occur
+                outputConsole.textContent = `An error occurred:\n${error.message}`;
+            }
+        }
+
+        // Event listener for the run button
+        runCodeButton.addEventListener('click', () => {
+            const userCode = codeEditor.value;
+            runPythonCode(userCode);
+        });
+
+        // Initialize Pyodide when the page loads
+        window.onload = initializePyodide;
+    </script>
+</body>
+</html>
